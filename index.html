@@ -1804,6 +1804,22 @@ nav{
   </script>
   <script>
     (function(){
+      var plans=document.getElementById('plans');
+      var trust=document.querySelector('.trust-section');
+      var featureGrid=trust?trust.querySelector('.feature-grid'):null;
+      var app=document.querySelector('.app-section');
+      var faq=document.getElementById('faq');
+
+      if(plans&&featureGrid&&featureGrid.parentNode){
+        featureGrid.parentNode.insertBefore(plans,featureGrid);
+      }
+      if(app&&faq&&faq.parentNode){
+        faq.parentNode.insertBefore(app,faq.nextSibling);
+      }
+    })();
+  </script>
+  <script>
+    (function(){
       var video=document.getElementById('sb-home-video');
       if(!video)return;
       var connection=navigator.connection||{};
